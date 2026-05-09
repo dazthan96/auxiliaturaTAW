@@ -1,5 +1,6 @@
 import { IsNotEmpty, IsString } from "class-validator";
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Producto } from "src/producto/entities/producto.entity";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
 export class Categoria {
@@ -24,4 +25,7 @@ export class Categoria {
 
     @DeleteDateColumn({type:"timestamp", name:"eliminado_en"})
     eliminado_en!:Date
+
+    @OneToMany(()=>Producto, (producto)=>producto.categoria)
+    productos!:Producto[];
 }

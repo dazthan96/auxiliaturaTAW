@@ -1,5 +1,6 @@
 import { IsEmail, IsNotEmpty, IsString } from "class-validator";
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Orden } from "src/orden/entities/orden.entity";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
 export class Cliente {
@@ -29,8 +30,11 @@ export class Cliente {
     creado_en!:Date;
 
     @UpdateDateColumn({type:"timestamp", name:"actualizado_en"})
-    actualizado_en!:Date
+    actualizado_en!:Date;
 
     @DeleteDateColumn({type: "timestamp", name:"eliminado_en"})
-    eliminado_en!:Date
+    eliminado_en!:Date;
+
+    @OneToMany(()=>Orden, (orden)=>orden.cliente)
+    ordenes!:Orden[];
 }
