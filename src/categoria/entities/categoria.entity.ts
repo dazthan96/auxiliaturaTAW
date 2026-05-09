@@ -1,4 +1,3 @@
-import { IsNotEmpty, IsString } from "class-validator";
 import { Producto } from "src/producto/entities/producto.entity";
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
@@ -8,13 +7,9 @@ export class Categoria {
     id_categoria!:number;
 
     @Column({length:25})
-    @IsString()
-    @IsNotEmpty()
     nombre!:string;
 
     @Column()
-    @IsString()
-    @IsNotEmpty()
     descripcion!:string;
 
     @CreateDateColumn({type:"timestamp", name:"creado_en"})

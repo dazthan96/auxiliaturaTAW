@@ -15,22 +15,15 @@ export class Producto {
     items!:OrderProducto[]
 
     @Column({length:50})
-    @IsString()
-    @IsNotEmpty()
     nombre!:string;
 
     @Column({length:100})
-    @IsString()
     descripcion!:string;
 
     @Column({type:"decimal", precision:10, scale:2})
-    @IsNumber()
-    @Min(0)
     precio!:number;
 
     @Column({type:"integer"})
-    @IsNumber()
-    @Min(0)
     stock!:number;
 
     @CreateDateColumn({type:"timestamp", name:"creado_en"})
@@ -41,6 +34,4 @@ export class Producto {
 
     @DeleteDateColumn({type:"timestamp", name:"eliminado_en"})
     eliminado_en!:Date;
-
-    
 }

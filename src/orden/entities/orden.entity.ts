@@ -16,13 +16,9 @@ export class Orden {
     items!:OrderProducto[]
 
     @Column({length:25})
-    @IsString()
-    @IsNotEmpty()
     estado!:string;
 
     @Column({type:"decimal", precision:10, scale:2})
-    @IsNumber()
-    @Min(0)
     total!:number;
 
     @CreateDateColumn({type:"timestamp", name:"creado_en"})

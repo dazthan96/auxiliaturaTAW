@@ -17,15 +17,9 @@ export class OrderProducto {
     orden!:Orden;
 
     @Column({type:"integer"})
-    @IsNumber()
-    @IsNotEmpty()
-    @Min(0)
     cantidad!:number;
 
     @Column({type:"decimal", precision:10, scale:2})
-    @IsNotEmpty()
-    @IsNumber()
-    @Min(0)
     precio_unitario!:number;
 
     @CreateDateColumn({type:"timestamp", name:"creado_en"})

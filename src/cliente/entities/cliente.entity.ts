@@ -8,22 +8,15 @@ export class Cliente {
     id_cliente!:number;
 
     @Column({length:25})
-    @IsString()
-    @IsNotEmpty()
     nombres!:string;
 
     @Column({length:25})
-    @IsString()
-    @IsNotEmpty()
     paterno!:string;
 
     @Column({length:25})
-    @IsString()
     materno!:string;
 
-    @Column({length:25})
-    @IsEmail()
-    @IsNotEmpty()
+    @Column({length:50})
     email!:string;
 
     @CreateDateColumn({type:"timestamp", name:"creado_en"})
