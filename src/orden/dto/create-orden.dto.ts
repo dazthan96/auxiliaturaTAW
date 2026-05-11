@@ -20,6 +20,7 @@ export class CreateOrdenDto {
     @IsPositive()
     @IsNotEmpty()
     id_cliente!:number;
+    
     @ApiProperty({type:[CreateOrderProductoDto]})
     @IsArray()
     @ValidateNested({each:true})

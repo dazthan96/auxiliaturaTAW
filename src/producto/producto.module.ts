@@ -6,7 +6,7 @@ import { Producto } from './entities/producto.entity';
 import { Categoria } from 'src/categoria/entities/categoria.entity';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([Producto])],
+  imports:[TypeOrmModule.forFeature([Producto, Categoria])],
   controllers: [ProductoController],
   providers: [ProductoService],
 })

@@ -3,9 +3,10 @@ import { OrdenService } from './orden.service';
 import { OrdenController } from './orden.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Orden } from './entities/orden.entity';
+import { Cliente } from 'src/cliente/entities/cliente.entity';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([Orden])],
+  imports:[TypeOrmModule.forFeature([Orden, Cliente])],
   controllers: [OrdenController],
   providers: [OrdenService],
 })

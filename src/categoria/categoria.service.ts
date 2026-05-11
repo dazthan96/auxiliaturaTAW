@@ -1,26 +1,50 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateCategoriaDto } from './dto/create-categoria.dto';
 import { UpdateCategoriaDto } from './dto/update-categoria.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Categoria } from './entities/categoria.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class CategoriaService {
-  create(createCategoriaDto: CreateCategoriaDto) {
-    return 'This action adds a new categoria';
+  constructor(
+    @InjectRepository(Categoria)
+    private readonly categoriaRepository: Repository<Categoria>
+  ){}
+  async create(createCategoriaDto: CreateCategoriaDto) {
+    const categoria = this.categoriaRepository.create(createCategoriaDto);
+    return await this.categoriaRepository.save(categoria);
   }
 
-  findAll() {
-    return `This action returns all categoria`;
+  async findAll() {
+    const categorias = await this.categoriaRepository.find();
+    if(!categorias){
+      throw new NotFoundException("Aun no se han registrado categorias");
+    }
+    return categorias;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} categoria`;
+  async findOne(id: number) {
+    const categoria = await this.categoriaRepository.findOneBy({id_categoria:id})
+    if(!categoria){
+      throw new NotFoundException(`El cliente con id ${id} no existe`)
+    }    
+    return categoria;
   }
 
-  update(id: number, updateCategoriaDto: UpdateCategoriaDto) {
-    return `This action updates a #${id} categoria`;
+  async update(id: number, updateCategoriaDto: UpdateCategoriaDto) {
+    const categoria = await this.categoriaRepository.findOneBy({id_categoria:id})
+    if(!categoria){
+      throw new NotFoundException("Categoria no encontrada")
+    }
+    return await this.categoriaRepository.update(id, updateCategoriaDto);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} categoria`;
+  async remove(id: number) {
+    const categoria = await this.categoriaRepository.findOneBy({id_categoria:id})
+    if(!categoria){
+      throw new NotFoundException("Categoria no encontrada")
+    }
+    return await this.categoriaRepository.softDelete(id);
   }
 }

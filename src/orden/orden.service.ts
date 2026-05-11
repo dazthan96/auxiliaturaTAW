@@ -1,26 +1,66 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateOrdenDto } from './dto/create-orden.dto';
 import { UpdateOrdenDto } from './dto/update-orden.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Orden } from './entities/orden.entity';
+import { Repository } from 'typeorm';
+import { Cliente } from 'src/cliente/entities/cliente.entity';
+
 
 @Injectable()
 export class OrdenService {
-  create(createOrdenDto: CreateOrdenDto) {
-    return 'This action adds a new orden';
+  constructor (
+    @InjectRepository(Orden)
+    private readonly ordenRepository: Repository<Orden>,
+
+    @InjectRepository(Cliente)
+    private readonly clienteRepository: Repository<Cliente>
+  ){}
+  async create(createOrdenDto: CreateOrdenDto) {
+    const cliente = await this.clienteRepository.findOneBy({
+      id_cliente:createOrdenDto.id_cliente
+    });
+    if(!cliente){
+      throw new NotFoundException("El cliente no existe")
+    }
+    const orden = this.ordenRepository.create({
+      ...createOrdenDto,
+      cliente:cliente
+    });
+    return await this.ordenRepository.save(orden)
   }
 
-  findAll() {
-    return `This action returns all orden`;
+  async findAll() {
+    return await this.ordenRepository.find({
+      relations:["cliente"]
+    });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} orden`;
+  async findOne(id: number) {
+    const orden = await this.ordenRepository.findOne({
+      where: {id_orden:id},
+      relations:["cliente"]
+    });
+    if(!orden){
+      throw new NotFoundException(`La orden con id ${id} no encontrado`)
+    }
+    return orden;
   }
 
-  update(id: number, updateOrdenDto: UpdateOrdenDto) {
-    return `This action updates a #${id} orden`;
+  async update(id: number, updateOrdenDto: UpdateOrdenDto) {
+    const orden = await this.ordenRepository.findOneBy({id_orden:id});
+    if(updateOrdenDto.id_cliente){
+      const cliente = await this.clienteRepository.findOneBy({
+        id_cliente:updateOrdenDto.id_cliente
+      });
+      if(!cliente) throw new NotFoundException("Cliente no encontrado");
+      orden!.cliente = cliente;
+    }
+    const ordenNueva = Object.assign(orden!, updateOrdenDto);
+    return await this.ordenRepository.save(ordenNueva);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} orden`;
+  async remove(id: number) {
+    return await this.ordenRepository.softDelete(id);
   }
 }

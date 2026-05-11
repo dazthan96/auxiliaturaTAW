@@ -1,26 +1,51 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateClienteDto } from './dto/create-cliente.dto';
 import { UpdateClienteDto } from './dto/update-cliente.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Cliente } from './entities/cliente.entity';
+import { Repository } from 'typeorm';
+import { NotFoundError } from 'rxjs';
 
 @Injectable()
 export class ClienteService {
-  create(createClienteDto: CreateClienteDto) {
-    return 'This action adds a new cliente';
+  constructor(
+    @InjectRepository(Cliente)
+    private readonly clienteRepository: Repository<Cliente>
+  ){}
+  async create(createClienteDto: CreateClienteDto) {
+    const cliente = this.clienteRepository.create(createClienteDto)
+    return await this.clienteRepository.save(cliente)
   }
 
-  findAll() {
-    return `This action returns all cliente`;
+  async findAll():Promise<Cliente[]> {
+    const clientes = await this.clienteRepository.find();
+    if(!clientes){
+      throw new NotFoundException("Aun no existen clientes registrados")
+    }
+    return clientes;    
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} cliente`;
+  async findOne(id: number) {
+    const cliente = await this.clienteRepository.findOneBy({id_cliente:id});
+    if(!cliente){
+      throw new NotFoundException(`El cliente con id ${id} no existe`);
+    }
+    return cliente;
   }
 
-  update(id: number, updateClienteDto: UpdateClienteDto) {
-    return `This action updates a #${id} cliente`;
+  async update(id: number, updateClienteDto: UpdateClienteDto) {
+    const cliente = await this.clienteRepository.findOneBy({id_cliente:id})
+    if(!cliente){
+      throw new NotFoundError("Cliente no encontrado");
+    }
+    return await this.clienteRepository.update(id, updateClienteDto);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} cliente`;
+  async remove(id: number) {
+    const cliente = await this.clienteRepository.findOneBy({id_cliente:id})
+    if(!cliente){
+      throw new NotFoundError("Cliente no encontrado");
+    }
+    return await this.clienteRepository.softDelete(id);
   }
 }
