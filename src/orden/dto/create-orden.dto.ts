@@ -21,9 +21,4 @@ export class CreateOrdenDto {
     @IsNotEmpty()
     id_cliente!:number;
     
-    @ApiProperty({type:[CreateOrderProductoDto]})
-    @IsArray()
-    @ValidateNested({each:true})
-    @Type(()=>CreateOrderProductoDto)
-    items!:CreateOrderProductoDto[]
 }

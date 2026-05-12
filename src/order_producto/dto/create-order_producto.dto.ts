@@ -8,6 +8,12 @@ export class CreateOrderProductoDto {
     @IsNotEmpty()
     id_producto!:number;
 
+    @ApiProperty({description:"ID que pertenece a la orden de compra"})
+    @IsInt()
+    @IsPositive()
+    @IsNotEmpty()
+    id_orden!:number;
+
     @ApiProperty({description:"Cantidad de unidades", example:3})
     @IsInt()
     @Min(1)

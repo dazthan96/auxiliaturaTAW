@@ -25,7 +25,12 @@ export class CategoriaService {
   }
 
   async findOne(id: number) {
-    const categoria = await this.categoriaRepository.findOneBy({id_categoria:id})
+    const categoria = await this.categoriaRepository.findOne({
+      where:{id_categoria:id},
+      relations:{
+        productos:true
+      }
+    })
     if(!categoria){
       throw new NotFoundException(`El cliente con id ${id} no existe`)
     }    

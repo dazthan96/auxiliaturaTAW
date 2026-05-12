@@ -39,7 +39,12 @@ export class OrdenService {
   async findOne(id: number) {
     const orden = await this.ordenRepository.findOne({
       where: {id_orden:id},
-      relations:["cliente"]
+      relations:{
+        items:{
+          producto:true
+        },
+        cliente:true
+      }
     });
     if(!orden){
       throw new NotFoundException(`La orden con id ${id} no encontrado`)

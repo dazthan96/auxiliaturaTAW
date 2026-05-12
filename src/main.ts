@@ -11,9 +11,14 @@ async function bootstrap() {
     forbidNonWhitelisted:true
   }));
   const config = new DocumentBuilder()
-    .setTitle("Sistema de Ventas")
-    .setDescription("Documentacion de Cliente, Orden y Producto")
+    .setTitle("Tienda Online API")
+    .setDescription("Documentacion de Cliente, Orden, Categoria, Producto y Orden-Producto para la practica TAW-251")
     .setVersion("1.0")
+    .addTag("Clientes")
+    .addTag("Categorias")
+    .addTag("Productos")
+    .addTag("Ordenes")
+    .addTag("Orden-Productos")
     .build();
   const document = SwaggerModule.createDocument(app, config);
   app.getHttpAdapter().get('/api-json', (req, res) => {

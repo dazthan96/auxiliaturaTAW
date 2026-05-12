@@ -1,98 +1,62 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+# Tienda Online API - Práctica TAW-251
 
-## Description
+Este proyecto es una API REST desarrollada con **NestJS**, **TypeORM** y **PostgreSQL** para la gestión de una tienda online. Implementa una arquitectura en N-capas (Controller -> Service -> Repository) y cumple con los requerimientos técnicos de la práctica TAW-251.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Requisitos Previos
 
-## Project setup
+*   **Node.js** (v18 o superior)
+*   **PostgreSQL** (v14 o superior)
+*   Un gestor de base de datos (pgAdmin, DBeaver o similar)
 
-```bash
-$ npm install
-```
+## Instalación y Configuración
 
-## Compile and run the project
+1.  **Clonar el proyecto e instalar dependencias:**
+    ```bash
+    npm install
+    ```
 
-```bash
-# development
-$ npm run start
+2.  **Configuración de la Base de Datos:**
+    Para facilitar la revisión, la conexion se encuentra configurada directamente en el `app.module.ts`. Asegúrese de crear una base de datos en PostgreSQL con los siguientes parámetros (o ajustarlos en el código):
+    *   **Host:** `localhost`
+    *   **Port:** `5432`
+    *   **Username:** `postgres`
+    *   **Password:** `RosmerY06011996`
+    *   **Database:** `pracAuxiliatura`
 
-# watch mode
-$ npm run start:dev
+3.  **Ejecutar la aplicación:**
+    ```bash
+    npm run start:dev
+    ```
 
-# production mode
-$ npm run start:prod
-```
+## Documentación (Scalar)
 
-## Run tests
+Siguiendo los requerimientos funcionales, todos los endpoints han sido documentados. Una vez que el servidor esté corriendo, puede acceder a la documentación interactiva en:
 
-```bash
-# unit tests
-$ npm run test
+ **[http://localhost:3000/docs](http://localhost:3000/docs)**
 
-# e2e tests
-$ npm run test:e2e
+---
 
-# test coverage
-$ npm run test:cov
-```
+## Arquitectura y Entidades
 
-## Deployment
+El sistema implementa las siguientes relaciones clave solicitadas en el diagrama Entidad-Relación:
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+*   **1:N Categoria → Producto:** Una categoría contiene múltiples productos.
+*   **1:N Cliente → Orden:** Un cliente puede realizar múltiples órdenes de compra.
+*   **N:M Orden ↔ Producto:** Implementada mediante la tabla intermedia **`orden_producto`** (alias "Incluye"), la cual registra atributos adicionales como `cantidad` y `precio_unitario`.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### Módulos Principales:
+*   `/clientes`: Gestión de datos de clientes.
+*   `/categorias`: Incluye la obtención de categorías con su lista de productos.
+*   `/productos`: Gestión de catálogo con validación de stock.
+*   `/ordenes`: Gestión de pedidos asociados a clientes.
+*   `/orden_producto`: Operaciones escalares para agregar o quitar productos de una orden específica.
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+## Criterios de Evaluación Cumplidos
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+1.  **Validaciones:** Uso estricto de `class-validator` en todos los DTOs.
+2.  **Excepciones:** Manejo de errores mediante `NotFoundException` con mensajes descriptivos.
+3.  **Soft Delete:** Implementación de `@DeleteDateColumn` para un borrado lógico de la información.
+4.  **Scalar:** Interfaz de documentación completa con descripciones de Body y Responses.
 
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
