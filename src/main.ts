@@ -10,6 +10,11 @@ async function bootstrap() {
     whitelist:true,
     forbidNonWhitelisted:true
   }));
+  app.enableCors({
+    origin:process.env.CORS_ORIGIN??"http://localhost:5173",
+    methods:["GET","POST","PATCH","DELETE"],
+    allowedHeaders:["Content-Type","Authorization"]
+  })
   const config = new DocumentBuilder()
     .setTitle("Tienda Online API")
     .setDescription("Documentacion de Cliente, Orden, Categoria, Producto y Orden-Producto para la practica TAW-251")
